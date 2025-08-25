@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Profesional - Fotografer, Videografer & Web Designer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .portfolio-item {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            overflow: auto;
+        }
+        .modal-content {
+            margin: auto;
+            display: block;
+            width: 80%;
+            max-width: 1200px;
+            animation: zoom 0.6s;
+        }
+        @keyframes zoom {
+            from {transform: scale(0)}
+            to {transform: scale(1)}
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .typewriter {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            margin: 0 auto;
+            letter-spacing: .15em;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-gray-800">CreativePortfolio</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#portfolio" class="text-gray-600 hover:text-blue-600 transition-colors">Portfolio</a>
+                    <a href="#about" class="text-gray-600 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#services" class="text-gray-600 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#contact" class="text-gray-600 hover:text-blue-600 transition-colors">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-gray-600">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-600 hover:text-blue-600">Home</a>
+                <a href="#portfolio" class="block px-3 py-2 text-gray-600 hover:text-blue-600">Portfolio</a>
+                <a href="#about" class="block px-3 py-2 text-gray-600 hover:text-blue-600">About</a>
+                <a href="#services" class="block px-3 py-2 text-gray-600 hover:text-blue-600">Services</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-600 hover:text-blue-600">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <img src=zza1.jpeg alt="Professional portrait of creative director in modern studio setting" class="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white shadow-lg">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Zza Visual Story</h1>
+                <div class="typewriter text-xl md:text-2xl mb-8">
+                    Fotografer • Videografer • Web Designer
+                </div>
+                <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">
+                    Menciptakan visual yang menginspirasi melalui lensa kamera dan kode program. 
+                    Mengubah ide menjadi karya digital yang memukau.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <button onclick="scrollToSection('portfolio')" class="bg-white text-blue-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors">
+                        Lihat Portfolio
+                    </button>
+                    <button onclick="scrollToSection('contact')" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                        Hubungi Saya
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Portfolio Karya</h2>
+            
+            <!-- Portfolio Tabs -->
+            <div class="flex justify-center mb-12">
+                <div class="bg-gray-100 rounded-full p-1 flex">
+                    <button onclick="showTab('photography')" class="tab-btn px-6 py-2 rounded-full font-medium transition-colors active:bg-blue-600 active:text-white">
+                        Fotografi
+                    </button>
+                    <button onclick="showTab('videography')" class="tab-btn px-6 py-2 rounded-full font-medium transition-colors">
+                        Videografi
+                    </button>
+                    <button onclick="showTab('webdesign')" class="tab-btn px-6 py-2 rounded-full font-medium transition-colors">
+                        Web Design
+                    </button>
+                </div>
+            </div>
+
+            <!-- Photography Tab -->
+            <div id="photography" class="tab-content active">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal1')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1878424e-5e06-4a17-9fe5-256e22429d7c.png" alt="Dramatic landscape photography of mountains at golden hour with mist and sunlight" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Mountain Majesty</h3>
+                                <p>Landscape Photography</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal2')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/234c25d8-5780-4e4a-8bbe-4c5b13fcb49c.png" alt="Urban street photography in black and white with dramatic shadows and architecture" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Urban Stories</h3>
+                                <p>Street Photography</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal3')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d3ec6084-2130-4142-80fd-0a922a9c995f.png" alt="Professional portrait photography with studio lighting and natural expressions" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Portrait Excellence</h3>
+                                <p>Portrait Photography</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Videography Tab -->
+            <div id="videography" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal4')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b737c677-2a01-4564-b18a-113f8c1b050c.png" alt="Cinematic wedding video still with couple dancing under fairy lights" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Wedding Dreams</h3>
+                                <p>Wedding Videography</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal5')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/0888fdfc-b8f7-497e-858f-70cafcd6e27c.png" alt="Corporate video production with professional team meeting in modern office" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Corporate Vision</h3>
+                                <p>Corporate Video</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal6')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1191d608-7b3d-4324-a9a9-810d33337004.png" alt="Travel documentary video showcasing cultural festivals and local traditions" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Cultural Journey</h3>
+                                <p>Documentary Video</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Web Design Tab -->
+            <div id="webdesign" class="tab-content">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal7')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6b91a630-357b-428d-abc0-3e00e21c93cc.png" alt="Modern e-commerce website design with clean layout and product showcase" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">E-Commerce Pro</h3>
+                                <p>E-Commerce Design</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal8')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4bc74ff7-75b4-4603-9470-4ad487817e5a.png" alt="Creative portfolio website with interactive elements and modern typography" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Creative Portfolio</h3>
+                                <p>Portfolio Design</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-item group relative overflow-hidden rounded-lg shadow-md" onclick="openModal('modal9')">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b428f555-0f04-4dde-bd0a-217603cc31a7.png" alt="Corporate website design with professional layout and business branding" class="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black bg-opacity-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <div class="text-white text-center">
+                                <h3 class="text-xl font-bold">Corporate Brand</h3>
+                                <p>Corporate Website</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/eff3e2e3-fc88-4dc6-b90a-bda18235db39.png" alt="Creative professional working in modern studio with multiple displays and equipment" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">Tentang Saya</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Dengan lebih dari 2 tahun pengalaman di industri kreatif, saya telah mengembangkan keahlian 
+                        dalam tiga bidang utama: fotografi, videografi, dan web design. Passion saya adalah 
+                        menciptakan karya visual yang tidak hanya indah dipandang, tetapi juga memiliki cerita 
+                        dan makna mendalam.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">150+</div>
+                            <div class="text-gray-600">Proyek Selesai</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">50+</div>
+                            <div class="text-gray-600">Klien Puas</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">8+</div>
+                            <div class="text-gray-600">Tahun Pengalaman</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600">3</div>
+                            <div class="text-gray-600">Bidang Keahlian</div>
+                        </div>
+                    </div>
+                    <button onclick="scrollToSection('contact')" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Mari Berkolaborasi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-16">Layanan Profesional</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Photography Service -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-camera text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Fotografi Profesional</h3>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Portrait & Wedding Photography
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Product & Commercial Photography
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Landscape & Travel Photography
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Event & Corporate Photography
+                        </li>
+                    </ul>
+                    <button onclick="scrollToSection('contact')" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Konsultasi Gratis
+                    </button>
+                </div>
+
+                <!-- Videography Service -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-video text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Videografi Kreatif</h3>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Wedding & Event Videography
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Corporate & Commercial Video
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Documentary & Travel Video
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Social Media Content Creation
+                        </li>
+                    </ul>
+                    <button onclick="scrollToSection('contact')" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Konsultasi Gratis
+                    </button>
+                </div>
+
+                <!-- Web Design Service -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-md hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-laptop-code text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Web Design Modern</h3>
+                    <ul class="text-gray-600 space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Responsive Website Design
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            E-Commerce Development
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Portfolio & Corporate Websites
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            UI/UX Design & Development
+                        </li>
+                    </ul>
+                    <button onclick="scrollToSection('contact')" class="w-full bg-blue-600 text-white py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                        Konsultasi Gratis
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-16">Mari Bekerja Sama</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">Informasi Kontak</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-blue-400 text-xl mr-4"></i>
+                            <span>ilhmprtm5@gmail.com</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-blue-400 text-xl mr-4"></i>
+                            <span>+62 851 4103 1374</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-blue-400 text-xl mr-4"></i>
+                            <span>Ngawi,Jawa Timur, Indonesia</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h4 class="text-xl font-bold mb-4">Follow Saya</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-instagram text-white"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-behance text-white"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-linkedin-in text-white"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors">
+                                <i class="fab fa-youtube text-white"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium mb-2">Nama Lengkap</label>
+                                <input type="text" id="name" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500 text-white" placeholder="Nama Anda">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500 text-white" placeholder="email@example.com">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium mb-2">Subyek</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500 text-white" placeholder="Subyek pesan">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium mb-2">Pesan</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500 text-white" placeholder="Tulis pesan Anda..."></textarea>
+                        </div>
+                        <button type="button" onclick="sendMessage()" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>© 2025 Creative Portfolio. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption" class="text-white text-center mt-4 text-xl"></div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth Scrolling
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Portfolio Tabs
+        function showTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabId).classList.add('active');
+            
+            // Update active button
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+            });
+            event.target.classList.add('bg-blue-600', 'text-white');
+        }
+
+        // Modal Functions
+        function openModal(modalId) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const caption = document.getElementById('caption');
+            
+            // Set image and caption based on modalId
+            const portfolioItems = {
+                'modal1': { src: 'https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/67e323d5-7923-4b24-b379-f45e22cffdc5.png', caption: 'Mountain Majesty - Landscape Photography' },
+                'modal2': { src: 'https://placehold.co/1200x800', caption: 'Urban Stories - Street Photography' },
+                'modal3': { src: 'https://placehold.co/1200x800', caption: 'Portrait Excellence - Portrait Photography' },
+                'modal4': { src: 'https://placehold.co/1200x800', caption: 'Wedding Dreams - Wedding Videography' },
+                'modal5': { src: 'https://placehold.co/1200x800', caption: 'Corporate Vision - Corporate Video' },
+                'modal6': { src: 'https://placehold.co/1200x800', caption: 'Cultural Journey - Documentary Video' },
+                'modal7': { src: 'https://placehold.co/1200x800', caption: 'E-Commerce Pro - E-Commerce Design' },
+                'modal8': { src: 'https://placehold.co/1200x800', caption: 'Creative Portfolio - Portfolio Design' },
+                'modal9': { src: 'https://placehold.co/1200x800', caption: 'Corporate Brand - Corporate Website' }
+            };
+            
+            if (portfolioItems[modalId]) {
+                modalImg.src = portfolioItems[modalId].src;
+                modalImg.alt = portfolioItems[modalId].caption;
+                caption.innerHTML = portfolioItems[modalId].caption;
+                modal.style.display = 'block';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Contact Form Submission
+        function sendMessage() {
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (name && email && subject && message) {
+                alert('Terima kasih! Pesan Anda telah dikirim. Saya akan menghubungi Anda segera.');
+                // Reset form
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('subject').value = '';
+                document.getElementById('message').value = '';
+            } else {
+                alert('Silakan lengkapi semua field yang diperlukan.');
+            }
+        }
+
+        // Add active class to navigation links on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-blue-600');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('text-blue-600');
+                }
+            });
+        });
+
+        // Initialize typewriter effect
+        setTimeout(() => {
+            document.querySelector('.typewriter').style.borderRight = 'none';
+        }, 3500);
+    </script>
+</body>
+</html>
+
